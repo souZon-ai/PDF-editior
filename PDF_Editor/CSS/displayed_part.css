@@ -1,0 +1,167 @@
+/*applying to all elements*/
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+    background: #f0f0f0;
+}
+
+/*side bar*/
+#sidebar{
+    width: 200px;
+    min-width: 200px;/*stop to shrink*/
+    background: #2c2c2c;
+    color: white;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    z-index: 10; /*set elements in front of others*/
+}
+
+#sidebar h2{
+    font-size: 16px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 8px;
+}
+
+#fileInput{
+    font-size: 12px;
+    color: white;
+    corner-block-start-shape: pointer;
+}
+
+#fileList{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/*main*/
+#mainArea{
+    flex: 1;/*use all width*/
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/*tool bar*/
+#toolbar{
+    background: #3a3a3a;
+    color: white;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;/*doesnt scroll*/
+    z-index: 10;
+}
+
+#toolbar button{
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    background: #555;
+    color: white;
+}
+
+#toolbar button:hover{
+    background: #777;
+}
+
+#pageInfo{
+    font-size: 14px;
+    margin: 0 8px;
+}
+
+/*pen tool bar*/
+#penToolbar{
+    background: #444;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+
+#penToolbar button{
+    padding: 4px 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background: #666;
+    color: white;
+}
+
+#penToolbar button:hover{
+    background: #888;
+}
+
+/*PDF view area*/
+
+#viewerContainer{
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    background: #666;
+}
+
+#innerWrapper{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: fit-content;
+    margin: 0 auto;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/*put canvas on another*/
+#canvasWrapper{
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.marginArea{
+    background-color: #fffef0;
+    flex-shrink: 0;
+}
+
+#overlayCanvas{
+    position: absolute; /*reference is innerWrapper*/
+    top: 0;
+    left: 0;
+    cursor: crosshair;
+    opacity: 1;
+}
+
+/*displaying PDF*/
+#pdfCanvas{
+    display: block;
+}
+
+#saveBtn{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 100;
+}
+
+#saveBtn:hover{
+    background: #1976D2;
+}

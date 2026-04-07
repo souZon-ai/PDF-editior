@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>PDF Editor</title>
+        <link rel="stylesheet" href="displayed_part.css">
+        <link rel="stylesheet" href="hidden_element.css">
+    </head>
+    <body>
+        <!--managing files(left side bar)-->
+        <div id="sidebar">
+            <h2>File</h2>
+            <!--button opening PDF
+            input type is to open dialogue that choose file
+            accept limits file type I can choose-->
+            <input type="file" id="fileInput" accept=".pdf">
+            
+            <!--where files dsplay-->
+            <div id="fileList"></div>
+        </div>
+
+        <!--where PDF is displayed and written on-->
+        <div id="mainArea">
+            <!--tool bar: PDF position and margine setting-->
+            <div id="toolbar">
+                <!--ページめくり-->
+                <button id="prevBtn">◀ Prev</button>
+                <span id="pageInfo">ページ 1 / 1</span>
+                <button id="nextBtn">Next ▶</button>
+
+                <span>PDF Position:</span>
+                <button id="posLeft">← Left</button>
+                <button id="posCenter">Center</button>
+                <button id="posRight">Right →</button>
+
+                <span style="margin-left: 20px";>Margin</span>
+                <button id="marginLeft">Add Left Margin</button>
+                <button id="marginRight">Add Right Margin</button>
+
+                <span style="margin-left: 20px">Zoom:</span>
+                <button id="zoomOut">-</button>
+                <span id="zoomInfo">100%</span>
+                <button id="zoomIn">+</button>
+            </div>
+            <!--arrange PDF and margin-->
+            <div id="viewerContainer">
+                <!--canvas is where people can draw-->
+                <div id="innerWrapper">
+                    <canvas id="leftMargin" class="marginArea hidden"></canvas>
+                    <dic id="canvasWrapper">
+                        <canvas id="pdfCanvas"></canvas>
+                    </dic>
+                    <canvas id="rightMargin" class="marginArea hidden"></canvas>
+                    <canvas id="overlayCanvas"></canvas> <!--cover the all canvas-->
+                </div>
+            </div>
+        </div>
+
+        <!--pen tool bar-->
+        <div id="penToolbar">
+            <button id="pen1" class="penBtn">🖊 Pen</button>
+            <button id="pen2" class="penBtn">✏️ Pencil</button>
+            <button id="pen3" class="penBtn">🖍 Marker</button>
+            <button id="eraserBtn">⬜ Eraser</button>
+        </div>
+
+        <!--save button-->
+        <button id="saveBtn">💾 Save PDF</button>
+
+        <!--reading PDF.js from CDN-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+        <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script> <!--editing PDF-->
+        <script src="js/main.js"></script>
+    </body>
+</html>
